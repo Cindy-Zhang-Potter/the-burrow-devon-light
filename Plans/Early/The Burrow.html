@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Burrow | A house in seven books</title>
+<style>
+*{box-sizing:border-box}body{--ink:#203e39;--m:#596f65;--rust:#a74629;--green:#136451;--paper:#fcf9f0;--line:#c6c9b9;--sea:#d5e7dc;--tan:#f7dfc6;margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 'Avenir Next',Arial,sans-serif}
+main{max-width:1340px;margin:auto;padding:25px 4%}button,a{font:inherit;color:inherit;cursor:pointer}a{text-decoration-color:#91aa9a;text-underline-offset:3px}
+header,.head,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header{padding-bottom:17px;border-bottom:2px solid}h1,h2,h3,h4,p{margin:0}h1,h2,h3{font-family:Baskerville,Georgia,serif;font-weight:400;line-height:1.08}h1{font-size:38px}h2{font-size:40px;letter-spacing:-.8px}h3{font-size:26px}
+.small,small,h4{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:1.6px}small{color:var(--rust)}
+header label{text-align:right}button{border:1px solid var(--line);padding:7px 13px;background:transparent;border-radius:3px}button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:5px;padding:17px 0 6px}nav button{font-size:14px}
+.head{padding:16px 0 14px;align-items:end}.head p{font-size:14px;margin-top:5px;color:var(--m)}
+.ref{white-space:nowrap;font-family:Georgia;font-style:italic;color:var(--rust);font-size:19px}
+.body{display:grid;grid-template-columns:2.3fr 1fr;gap:28px;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+figure{margin:0;padding:12px 0;align-self:center;min-width:0}
+figure svg{display:block;width:100%}
+figcaption{font-size:13px;color:var(--m);display:flex;flex-wrap:wrap;gap:8px 20px}
+aside{border-left:1px solid var(--line);padding:20px 0 20px 25px}
+aside h4{margin-bottom:9px;color:var(--m)}
+article+article{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+article p{margin:6px 0}article a{color:var(--green);font-size:13px}
+article .proposal{color:var(--rust)}
+footer{padding-top:14px;color:var(--m);font-size:13px}footer .row{gap:4px}
+.chip{display:inline-block;width:13px;height:10px;margin-right:5px;background:var(--sea);border:1px solid var(--green)}
+.chip.d{background:var(--tan);border:1px dashed var(--rust)}
+.sp{color:var(--rust)}
+svg{font-family:'Avenir Next',Arial,sans-serif}svg text{fill:var(--ink);text-anchor:middle;pointer-events:none}
+svg .l{font-family:Georgia,serif;font-size:.392px}svg .s{font-size:.246px;letter-spacing:.019px;font-weight:600;fill:#476254}svg .dim{font-size:.235px;letter-spacing:.022px;fill:var(--rust);font-weight:600}
+svg .w{fill:none;stroke:var(--ink);stroke-width:.112;stroke-linejoin:miter}
+svg .f{fill:#fffdf6;stroke:#526f63;stroke-width:.032}
+svg .line{fill:none;stroke:#667f6e;stroke-width:.027}
+svg .dash{fill:none;stroke:#a74b2d;stroke-width:.039;stroke-dasharray:.124 .088}
+svg .change{fill:none;stroke:var(--rust);stroke-width:.058}
+svg .dimline{fill:none;stroke:#9b7357;stroke-width:.021}
+svg .void{fill:var(--paper)}
+svg .select{cursor:pointer;fill:transparent;stroke:none}
+svg .select.active{stroke:var(--rust);stroke-width:.05;stroke-dasharray:.125 .06;fill:#bc6c3211}
+svg .select:hover{fill:#a7462914}
+.choices{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}.choices button{font-size:13px;padding:6px 9px}
+section{display:none}section.on{display:block}
+.index{border-top:1px solid var(--line);font-size:14px}
+.book{display:grid;grid-template-columns:30px 29% 1fr 130px;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}
+.book b{font:19px/1.13 Georgia}.book a{font-size:13px;display:inline-block;margin-right:5px;color:#095544}
+.sources{margin:15px 0;font-size:13px}.sources a{display:inline-block;margin:0 12px 6px 0}
+.print{display:none}
+@media screen and (max-width:880px){.body{grid-template-columns:1fr;gap:0}aside{border-left:0;border-top:1px solid var(--line);padding-left:0}h2{font-size:32px}.book{grid-template-columns:21px 1fr}.book p,.book div{grid-column:2}header .small{font-size:9px}.small,small{letter-spacing:1px}nav button{padding:8px 11px}.ref{display:none}footer{align-items:start}footer .row{flex-shrink:0}h1{font-size:29px}header label{display:none}button{min-height:40px}.head{padding-top:10px}}
+@page{size: A4 landscape; margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{padding:0;max-width:none}header,nav,.web,footer,#show{display:none!important}
+.print{display:flex}section{display:flex!important;flex-direction:column;width:297mm;height:209.6mm;padding:12mm 14mm 10mm;break-after:page;overflow:hidden}section:last-child{break-after:auto}
+.mast{align-items:center;justify-content:space-between;border-bottom:2px solid;padding:0 0 10px}
+.mast b{font:24px Georgia}.head{padding:17px 0 15px}.head h2{font-size:35px}.body{grid-template-columns:1.93fr 1fr;gap:18px;flex:1;min-height:0}
+figure{padding:0}figure svg{max-height:114mm}figcaption{font-size:12px;gap:10px}
+aside{padding:12px 0 10px 19px;align-self:center;font-size:13.2px;line-height:1.335}h3{font-size:21px}article+article{padding-top:8px;margin-top:8px}article p{margin:3px 0}
+.foot{display:flex;justify-content:space-between;font-size:12px;margin-top:14px;color:var(--m)}
+.index{font-size:13.5px}.book{padding:9px 0;grid-template-columns:24px 28% 1fr 130px}.book b{font-size:17px}
+.sources{margin:13px 0 3px}.select.active{stroke:none!important;fill:transparent!important}
+}
+</style>
+<main>
+<header><div><small>Ottery St Catchpole &nbsp;/&nbsp; Devon</small><h1>The Burrow</h1></div><div class="row"><label class="small">A house in seven books<br>Study 01 &nbsp; · &nbsp; December 2026</label><button onclick="print()">Print all sheets</button></div></header>
+<nav id="tabs" aria-label="Drawing sheets"></nav>
+<div id="pages"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id), n2=n=>String(n).padStart(2,'0')
+const url='https://www.hp-lexicon.org/source/the-harry-potter-novels/'
+const key=k=>k.toLowerCase().replace(/\s/g,'')
+function cite(k){let i=key(k);return '<a target="_blank" rel="noopener" href="'+url+i.replace(/\d/g,'')+'/'+i+'/">'+k+'</a>'}
+const refs=s=>s.split(',').map(cite).join(' &nbsp;·&nbsp; ')
+const book=[
+['Philosopher’s Stone','PS 17','Ron invites both friends to stay. The invitation sets up the visit without giving us a plan.'],
+['Chamber of Secrets','CS 3,CS 4','Start with the garage, uneven additions, crowded kitchen, green pond and climb to Ron’s room. The hearth gives the family a second way to travel.'],
+['Prisoner of Azkaban','PA 1,PA 4','A family photograph comes from Egypt. The reunion is at the Leaky Cauldron. Neither scene fixes a room in the house.'],
+['Goblet of Fire','GF 5,GF 6,GF 10','Percy’s door, the extra beds, garden supper and lane help set the route. The sitting room introduces a clock that tracks nine people.'],
+['Order of the Phoenix','OP 4,OP 23','The headquarters and Christmas scenes take place at Grimmauld Place. Keep its basement kitchen and staircase out of this house.'],
+['Half-Blood Prince','HBP 5,HBP 16','The twins’ old room locates the second floor. At Christmas, sleeping arrangements change again. A wooden wireless belongs in the sitting room.'],
+['Deathly Hallows','DH 5,DH 6,DH 7,DH 8','The scullery, loft hatch and Ginny’s orchard view clarify the plan. Rooms are reassigned for a wedding and a marquee occupies the orchard.']]
+const links=[['First arrival · English excerpt','https://www.harrypotter.com/features/the-chapter-that-made-us-fall-in-love-with-the-weasleys'],['Summer visits · excerpts','https://www.harrypotter.com/features/best-summer-moments-from-the-burrow'],['Rooms · chapter index','https://www.hp-lexicon.org/place/great-britain-united-kingdom/england/west-country/devon/ottery-st-catchpole/the-burrow/'],['Sleeping arrangements · commentary','https://www.hp-lexicon.org/2007/10/18/how-do-we-know-the-layout-of-the-burrow/']]
+const sections=[]
+let art='',hot=[],notes=[]
+function init(){art='';hot=[];notes=[]}
+function add(s){art+=s}
+function rect(x,y,w,h,c='f',extra=''){add('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+c+'" '+extra+'/>')}
+function path(p,c='line',extra=''){add('<path d="'+p+'" class="'+c+'" '+extra+'/>')}
+function circle(x,y,r,c='f'){add('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+c+'"/>')}
+function label(x,y,t,c='s',attr=''){add('<text x="'+x+'" y="'+y+'" class="'+c+'" '+attr+'>'+t+'</text>')}
+function band(x,y,w,h,mode=0){rect(x,y,w,h,'','fill="'+['#e2eee4','#f9e6d0','#f1ecdc'][mode]+'"');rect(x,y,w,h,'w')}
+function wall(x,y,X,Y,c='w'){path('M'+x+' '+y+'L'+X+' '+Y,c)}
+function windowAt(x,y,w,a=0){
+add('<g transform="translate('+x+' '+y+') rotate('+a+')">');rect(0,-.081,w,.162,'f');wall(0,0,w,0,'line');for(let k=1;k<Math.round(w/.69);k++)wall(k*w/Math.round(w/.69),-.08,k*w/Math.round(w/.69),.08,'line');add('</g>')}
+function door(x,y,a,w=.89,hand=1){
+add('<g transform="translate('+x+' '+y+') rotate('+a+') scale(1 '+hand+')">');rect(0,-.067,w,.134,'void');wall(0,0,0,w,'change');path('M0 '+w+'A'+w+' '+w+' 0 0 0 '+w+' 0','dimline');add('</g>')}
+function dimension(x,y,X,t){
+wall(x,y,X,y,'dimline');for(let j of [x,X])wall(j-.064,y+.09,j+.064,y-.09,'dimline');label((x+X)/2,y-.105,t,'dim')}
+function zone(x,y,w,h,title,source,choice,chapters){
+hot.push([x,y,w,h]);notes.push({title,source,choice,chapters})}
+function note(...a){zone(0,0,0,0,...a)}
+function bed(x,y,w=1.08,h=2.04){
+rect(x,y,w,h);rect(x+.12,y+.085,w-.24,.38,'f','rx=".09"')
+wall(x+.03,y+.57,x+w-.03,y+.57,'line');wall(x+.03,y+.65,x+w-.03,y+.65,'line')
+if(w>1.5)wall(x+w/2,y+.08,x+w/2,y+.47,'line')}
+function desk(x,y,w=1.45){rect(x,y,w,.58);rect(x+w*.5-.22,y+.63,.44,.39,'f','rx=".04"');rect(x+.16,y+.13,.38,.24);wall(x+w*.5-.22,y+.958,x+w*.5+.22,y+.958,'line')}
+function stairs(l){
+let top=l%2===1, start=top?.7:5.6
+band(6.9,2,2.4,3.6,2);band(6.9,start,2.4,1.3,2)
+wall(6.915,top?2:5.6,9.28,top?2:5.6,'void');rect(6.96,(top?2:5.6)-.065,2.28,.13,'void')
+for(let i=1;i<14;i++)wall(6.956,2+3.6*i/14,9.246,2+3.6*i/14,'line')
+wall(8.1,2,8.1,5.6,'w')
+for(let j=0;j<2;j++){
+let x=7.49+1.22*j,up=(j===0),inUse=l>0&&(l<5||up)||l===0&&up
+if(!inUse){rect(x-.506,2.07,1.01,3.46,'void');continue}
+let a=up?5.39:2.21,b=up?2.23:5.36
+wall(x,a,x,b,'change');path('M'+(x-.135)+' '+(b+(up?.21:-.21))+'L'+x+' '+b+'L'+(x+.135)+' '+(b+(up?.21:-.21)),'change')
+}
+if(l!==5)label(8.1,start+.73,l?'LANDING '+l:'PASSAGE')
+}
+function page(tab,title,sub,vb,scale='',leg=true){
+let i=sections.length
+let clip=hot.map(([x,y,w,h],j)=>w?'<rect class="select" data-id="'+j+'" x="'+(x+.07)+'" y="'+(y+.07)+'" width="'+(w-.14)+'" height="'+(h-.14)+'"><title>'+notes[j].title+'</title></rect>':'').join('')
+let svg='<svg viewBox="'+vb+'" role="img" aria-label="'+title+'"><title>'+title+'</title>'+art+clip+'</svg>'
+sections.push({tab,title,sub,svg,scale,leg,notes})
+}
+function ruler(x,y){
+for(let k=0;k<4;k++)rect(x+k*.5,y,.081+.419,.075,'','stroke="#34564b" stroke-width=".015" fill="'+(k%2?'white':'#34564b')+'"')
+label(x-.15,y+.097,'0');label(x+2.39,y+.097,'2 m')}
+function dotted(d){path(d,'dash')}
+function table(x,y){rect(x,y,2.82,1.05,'f','rx=".075"')
+for(let k of [-1,1]){
+for(let a of [.47,1.41,2.35]){let v=y+.525+.84*k;rect(x+a-.217,v-.213,.434,.426,'f','rx=".069"');wall(x+a-.19,v+.158*k,x+a+.19,v+.158*k,'line');circle(x+a,y+.525+.309*k,.135)}
+let u=x+1.41+1.74*k;rect(u-.21,y+.312,.42,.426,'f','rx=".05"');circle(x+1.41+1.175*k,y+.525,.135)}
+circle(x+1.41,y+.525,.112)}
+// All horizontal dimensions are metres. The orchard is at the top of every sheet.
+init()
+band(0,2,6.9,6.4);band(0,0,3.5,2);band(9.3,1.13,4.04,7.27);stairs(0)
+door(5.39,8.4,0,1.02,-1);door(5.26,2,0,.94);door(2.18,2,0,.84,-1)
+door(6.9,5.83,90,.86);door(9.3,5.83,90,.86,-1)
+windowAt(1.96,8.4,2.46);windowAt(0,2.74,1.27,90);windowAt(0,.45,.89,90);windowAt(10.31,8.4,1.99);windowAt(13.34,2.09,1.67,90)
+rect(.15,.14,1,.62);circle(.43,.46,.17);circle(.85,.46,.17);label(.64,1.08,'Mangle');label(2.26,.966,'Scullery','l')
+table(1.92,4.66);label(3.34,3.59,'Kitchen','l');label(3.34,3.98,'EIGHT PLACES')
+rect(1.74,7.72,2.92,.59);rect(2.64,7.79,1.083,.44);circle(3.12,8.1,.062);label(3.18,7.526,'Sink')
+rect(.075,4.7,.82,1.97);rect(.13,4.94,.572,1.49);for(let y of [5.34,6.03])circle(.41,y,.186)
+label(1.205,5.64,'Hearth','s','transform="rotate(-90 1.205 5.64)"')
+rect(3.22,2.1,1.61,.38);label(4,2.37,'Dresser');circle(6.502,2.48,.17);label(6.41,2.985,'Perch')
+label(5.66,1.393,'Back door');label(5.91,8.89,'Front door')
+for(let j=0;j<3;j++)wall(5.09,1.89-j*.155,6.38,1.89-j*.155,'line')
+label(5.23,.87,'Service yard','l');label(11.3,.72,'To the garden →','dim')
+rect(9.45,1.34,2.09,.449);label(10.486,1.643,'Wireless')
+rect(9.46,2.47,.47,1.71);rect(9.56,2.61,.37,1.43);rect(12.3,2.64,.85,2.29,'f','rx=".141"');rect(12.4,2.88,.57,1.83,'f','rx=".08"')
+rect(10.643,3,.99,.68,'f','rx=".07"');rect(11.903,5.76,.98,.88,'f','rx=".16"');rect(9.47,7.52,.47,.62)
+label(11.21,5.36,'Sitting room','l');label(10.912,7.87,'Family clock')
+label(8.086,7.5,'UP TO L1','dim');label(3.28,8.89,'Kitchen window');ruler(.14,9.5);dimension(0,-.37,13.34,'13.34 m   /   proposed overall width')
+zone(0,2,6.9,6.4,'Kitchen','Eight chairs, cookbooks on the mantel and a one-hand clock fill the kitchen.','Keep the sink by the front window and the route to both doors clear.','CS 3,CS 4,GF 5')
+zone(0,0,3.5,2,'Scullery','A mangle sits just off the kitchen.','Tuck it in a lean-to by the back door.','DH 6')
+zone(6.9,2,2.4,4.9,'Passage & stairs','A narrow passage leads to uneven stairs.','The first flight climbs away from the yard.','CS 3,HBP 5')
+zone(9.3,1.13,4.04,7.27,'Sitting room','A nine-hand clock, a fire and a wireless. The parents sleep here during the wedding visit.','Enter this room from the passage.','GF 10,HBP 16,DH 6')
+page('Ground','A place at the table','Follow the short passage from the kitchen to the foot of the stairs.','-.69 -1 14.82 11','Ground   /   +0.00 m')
+const levels=['+0.00','+2.80','+5.40','+7.80','+10.10','+12.40','+14.65']
+function upper(l,tab,title,sub,view,rx,ry){
+ruler(rx,ry)
+page(tab,title,sub,view,'Level '+l+'   /   '+levels[l]+' m')}
+init()
+band(3.74,.7,3.16,4.9);band(9.3,.7,3.26,4.9,1);stairs(1)
+door(6.9,.929,90);door(9.3,.929,90,.89,-1)
+windowAt(4.24,.7,1.73);windowAt(10.52,5.6,1.17)
+desk(4.34,.85);bed(3.97,3.34);rect(5.62,4.87,1,.5)
+label(5.325,2.686,'Ginny','l');label(5.325,3.039,'FIRST FLOOR');label(5.18,.116,'Orchard view ↑','dim')
+rect(9.57,3.42,.89,1.75,'f','rx=".23"');rect(9.665,3.55,.692,1.48,'f','rx=".31"')
+rect(11.73,1,.61,.93);circle(12.022,1.459,.22);label(10.95,2.747,'Bathroom','l')
+label(7.51,5.986,'FROM G','dim');label(8.755,5.986,'TO L2','dim')
+zone(3.74,.7,3.16,4.9,'Ginny’s room','Her door opens onto the first-floor landing. At her desk she can look out over the orchard. The room is small and bright.','Place the desk directly under the rear window. In the wedding summer the marquee flag should be visible from here.','DH 7')
+zone(9.3,.7,3.26,4.9,'Bathroom','The passages used here leave the bathroom location open.','Reserve the other side of the landing for shared washing space. This can move without changing the stair sequence.','CS 3,DH 7')
+zone(6.9,.7,2.4,4.9,'The third door','Harry sees Ginny on the third landing during his first visit. The glimpse tells us where she was standing.','Keep her bedroom here on the first floor. The door on landing three remains available for a different room.','CS 3,DH 7')
+upper(1,'First','The orchard window','One flight above the kitchen, the first landing faces the orchard.','2.59 -.64 11.12 8',4.07,6.697)
+init()
+band(3.085,1.81,3.815,5.09);band(9.3,1.454,3.6,5.446);stairs(2)
+door(6.9,5.813,90);door(9.3,5.813,90,.915,-1)
+windowAt(4.23,6.9,1.58);windowAt(12.9,2.556,1.645,90)
+bed(3.38,2.033);bed(5.519,2.033);desk(4.28,5.725);bed(9.609,1.728);rect(11.96,2.33,.717,1.916);rect(11.487,2.974,.427,.475)
+label(4.997,4.793,'Fred &amp; George','l');label(5,5.181,'SECOND FLOOR');label(11.108,4.665,'Percy','l');label(11.108,5.064,'SECOND LANDING')
+label(13.34,3.48,'Garden view','dim','transform="rotate(-90 13.34 3.48)"');label(7.461,1.351,'TO L3','dim');label(8.759,1.351,'FROM L1','dim')
+zone(3.085,1.81,3.815,5.09,'The twins’ room','Harry is given the twins’ old second-floor room in the summer before his sixth year.','Use the yard-facing side. In the World Cup summer Bill and Charlie use this room while the twins move upstairs.','HBP 5,GF 5')
+zone(9.3,1.454,3.6,5.446,'Percy’s room','The door is on the second landing. Percy can call down to the garden from a window.','A side window faces the garden. The desk here is a furnishing choice.','GF 5')
+zone(6.9,2,2.4,4.9,'Count from Percy','Three flights separate this landing from Ron’s door.','The next turns lead to Bill, then the parents, then Ron. Only the end of this sequence is fixed.','GF 5,DH 6')
+upper(2,'Second','Two doors on one landing','The twins face the yard. Percy can see the garden from the side window.','2.35 .464 11.53 8.2',3.4,7.786)
+init()
+band(9.3,.7,6.024,4.9,1);stairs(3);door(9.3,.926,90,.9,-1)
+windowAt(10.35,5.6,1.02);windowAt(12.09,5.6,1.02);windowAt(13.83,5.6,1.02)
+bed(12.515,.95);bed(13.985,.95);desk(10.754,.88)
+label(12.254,3.6,'Bill’s room','l');label(12.224,4.034,'SPACE TO SHARE WITH CHARLIE')
+dotted('M13.34 4.25V6.1');dimension(13.34,6.266,15.324,'1.98 m')
+label(8.14,6.132,'TURN TO L4','dim');label(14.302,6.623,'OVERHANG','dim')
+zone(9.3,.7,6.024,4.9,'Bill and Charlie','Bill has a room. He and Charlie share during wedding preparations. The text leaves its floor open.','Use the wide projecting room for two beds. The two brothers need not have a permanent bedroom apiece in this version.','HBP 16,DH 6')
+zone(6.9,.7,2.4,4.9,'Door ajar','Ginny peers out on the third landing in the first summer. Two more flights take the boys to Ron’s room.','Bill’s door supplies the sightline. Which door Ginny actually used is unresolved.','CS 3')
+note('An impossible corner','Seen from the yard, the uneven additions seem to rely on magic.','Carry the outer wall almost two metres beyond the ground floor. Leave the space beneath completely clear.','CS 3')
+upper(3,'Third','The room over thin air','A proposed home for the projecting bedroom in the exterior study.','5.684 -.374 10.727 7.68',9.7,6.469)
+init()
+band(9.3,2,4,4.9,1);stairs(4);door(9.3,5.824,90,.89,-1)
+windowAt(13.3,3.631,1.536,90);windowAt(10.579,6.9,1.55)
+bed(10.45,2.299,1.705,2.12);rect(9.847,2.356,.484,.529);rect(12.319,2.356,.483,.529);rect(12.616,5.393,.51,1.187)
+label(11.286,5.091,'Molly &amp; Arthur','l');label(7.442,1.52,'TO L5','dim');label(8.702,1.52,'FROM L3','dim')
+zone(9.3,2,4,4.9,'The parents’ room','Wedding presents accumulate here. The Delacour parents take this bedroom and the hosts use the sitting room.','A short final flight connects this room to Ron’s. Its precise level is open to interpretation.','DH 6')
+zone(6.9,2,2.4,4.9,'A shorter upper floor','The house changes shape with each addition. No plan measurements are supplied.','Pull this wall back over the original house. The unsupported bedroom remains visible from the yard.','CS 3,DH 6')
+upper(4,'Fourth','A floor for the parents','The route to the top stays short. The wedding changes who sleeps here.','5.127 .787 9.783 7.477',9.37,7.532)
+init()
+band(9.3,.7,3.6,4.9);stairs(5);door(9.3,.913,90,.887,-1);windowAt(10.62,.7,1.04)
+bed(9.505,3.355);rect(11.578,3.395,.972,1.984,'dash')
+wall(11.578,3.873,12.55,3.873,'line')
+label(11.121,2.313,'Ronald’s Room','l');label(11.097,2.705,'UNDER THE SLOPE')
+label(11.126,.208,'Fields &amp; hedges ↑','dim')
+rect(7.678,.821,.83,.856,'dash')
+for(let j=0;j<4;j++)wall(7.807,.928+j*.195,8.374,.928+j*.195,'dimline')
+label(8.021,6.12,'FROM L4','dim')
+label(12.043,4.66,'Camp bed','s','transform="rotate(-90 12.043 4.66)"')
+dotted('M7.68 .86L7.04 .1H6.1');label(6.492,-.025,'Hatch','dim')
+zone(9.3,.7,3.6,4.9,'Ron’s room','The final door leads to a small room under a sloping ceiling. A little window looks out to the fields. Orange Quidditch decorations crowd the walls.','The dashed camp bed is for a guest. Four beds in the World Cup summer call for a different furniture arrangement.','CS 3,GF 5,DH 6')
+zone(6.9,.7,2.4,4.9,'Landing five','There is a low ceiling on the landing outside the bedroom, with a square hatch and a ladder.','Keep the hatch clear of the bedroom door. It is possible to reach the loft without walking across Ron’s bed.','DH 6')
+upper(5,'Fifth','The last bedroom','Three flights above Percy, the stairs end. The ladder goes farther.','5.141 -.682 8.847 7.676',10.189,6.151)
+init()
+band(7.03,.7,5.865,3.855,0);rect(7.678,.821,.83,.856,'dash')
+for(let j=0;j<5;j++)wall(7.735,.927+j*.15,8.453,.927+j*.15,'dimline')
+dotted('M7.21 2.637H12.71');label(10.17,2.496,'RIDGE ABOVE','dim')
+for(let i=0;i<3;i++)wall(9.88,1+i*.088,12.66,1+i*.088,'line')
+label(11.355,1.558,'Pipes');label(10.161,3.423,'Ghoul’s loft','l');label(8.087,2.01,'Hatch')
+zone(7.03,.7,5.865,3.855,'A space above Ron','A ghoul inhabits the space overhead. The later visit to the hatch confirms a distinct loft.','Give it a low ridge, exposed pipes and room for the ladder. No additional bedroom or full staircase is needed.','CS 3,DH 6')
+note('Sound travels down','Metallic noise reaches the room below.','For the film, let the audience hear the pipes before the camera finds the hatch.','CS 3')
+upper(6,'Loft','Behind the hatch','A shallow roof void reached from the landing outside Ron’s room.','5.928 -.14 8.136 5.932',8.985,5.204)
+init()
+const storeys=[['Kitchen & sitting room',0,13.34],['Ginny & bathroom',3.74,12.56],['Twins & Percy',3.085,12.9],['Bill & Charlie',6.9,15.324],['Parents',6.9,13.3],['Ron',6.9,12.9],['Loft',7.03,12.9]]
+const E=levels.map(x=>Number(x))
+for(let i=0;i<6;i++){
+ let [title,a,b]=storeys[i],y=15.38-E[i],h=E[i+1]-E[i]
+ band(a,y-h,b-a,h,i===3||i===4?1:0)
+ label(11.04,y-h/2+.102,['Sitting room','Bath','Percy','Bill &amp; Charlie','Parents','Ron'][i],'l')
+ if(i<3)label(i===0?3.35:5.165,y-h/2+.114,['Kitchen','Ginny','Twins'][i],'l')
+ label(17.18,y-.066,(i?'L'+i:'G')+'   '+levels[i]+' m','dim');wall(b+.11,y,18.401,y,'dimline')
+ if(i<5){let x=i%2?9.15:7.06,dx=(i%2?-1:1)*2.076/14
+ for(let j=0;j<14;j++)path('M'+(x+j*dx)+' '+(y-h*j/14)+'v'+(-h/14)+'h'+dx,'change')}
+ else {wall(7.65,y-.1,8.052,y-h,'change');wall(8.27,y-.1,8.672,y-h,'change');for(let j=0;j<7;j++)wall(7.69+j*.054,y-.32-j*.277,8.292+j*.054,y-.32-j*.277,'change')}
+}
+path('M7.03 .73L9.99 -1.209L12.9 .73Z','w');label(10.021,.216,'Loft','l')
+label(17.18,.67,'H    +14.65 m','dim');wall(13.0,.73,18.401,.73,'dimline')
+wall(-.7,15.38,17,15.38);dotted('M13.34 15.19V7.72');dimension(13.34,9.2,15.324,'1.98 m')
+for(let i=0;i<4;i++){
+ let x=[1.66,4.517,6.184,11.312][i],y=[12.56,7.58,7.58,-.15][i]
+ rect(x,y-1.631,.407,1.747);rect(x-.07,y-1.7,.547,.173)
+}
+note('One route, five flights','The third landing is two flights below Ron. Percy’s second landing is three flights below him.','Treat each landing as a floor for this draft. The staircase alternates direction. The top ladder leads to a separate loft.','CS 3,GF 5,DH 6')
+note('Six sleeping rooms','The accounts of Christmas and the wedding give enough room names to reconstruct a household.','Six is a working count. Bill and Charlie share when needed. The bathroom stays provisional.','HBP 16,DH 6')
+note('For the model','The sources give relative positions.','Heights are proposed metres above the ground floor. This diagram unfolds the stair runs and omits the roof slopes over the lower rooms.','HBP 5,DH 7')
+page('Section','The climb to the loft','Unfolded section through the stair. Read the floor levels from the bottom up.','-2.51 -2.08 23.5 18.26','Proposed levels',false)
+init()
+rect(.5,.7,17.3,10.88,'','fill="#ebefdf"')
+for(let i=0;i<10;i++){
+ let x=2.0+i*1.565,y=1.382+.201*Math.sin(i*1.22)
+ circle(x,y,.474);circle(x,y,.056);circle(x+.55,y+1.161,.415);circle(x+.55,y+1.161,.056)
+}
+for(let y of [3.6,4.76,5.92,7.08,8.24,9.39]){
+circle(17.28,y,.4);circle(17.28,y,.055)}
+path('M.642 11.255L7.623 10.421L10.169 9.434L10.169 7.58L5.116 7.58L.602 9.491Z','','fill="#e6d5bb"')
+rect(5,5.667,7.68,4.63,'','fill="#f2e0bf"')
+path('M5 5.66H7.01V6.808H8.974V6.069H12.68V10.297H10.36V9.45H8.974V10.297H5Z','w','fill="#fffbf0"')
+rect(5.06,5.706,1.84,1.04,'f');label(8.775,8.734,'The Burrow','l')
+path('M11.79 3.66H16.31V10.8H12.942','dash')
+path('M14.99 8.31Q15.96 7.86 15.746 9.191Q15.541 9.88 14.32 9.254Q13.597 8.453 14.99 8.31Z','f','style="fill:#b6d7d6"')
+rect(1.5,7.594,2.274,1.417,'f');label(2.629,8.454,'Garage','l')
+rect(1.68,5.721,1.853,1.162,'f');label(2.58,6.419,'Shed','l')
+label(13.647,5.213,'Garden','l');label(14.945,10.011,'Frog pond');label(5.503,11.169,'Arrival yard','l')
+label(8.921,3.824,'Orchard','l');label(3.989,3.646,'Uphill to paddock ↑','dim')
+label(2.038,10.389,'← Village lane','dim');label(10.695,5.151,'Service yard')
+path('M7.599 6.557L7.599 2.985','dash');label(6.208,4.413,'Ginny’s view','dim')
+path('M8.315 6.764V5.486H12.811L14.721 6.439','change')
+path('M14.287 6.47L14.721 6.439L14.525 6.055','change')
+path('M6.051 11.532L8.361 10.312','change')
+zone(1.09,7.182,7.604,4.379,'Arriving','A garage stands beside the arrival yard. The lane leads to the village.','Keep Arthur’s shed separate from the garage.','CS 3,GF 6')
+zone(8.833,3.925,7.91,4.52,'Round the house','From the kitchen, a back door opens to a yard. The route continues round to the garden. A green pond is home to frogs.','Turn right past the house so Percy can see the garden below his window.','CS 3,GF 5,DH 7')
+zone(1,.7,15.861,3.134,'Orchard & paddock','Ginny’s window looks over the orchard. A screened paddock is used for flying. A wedding marquee appears in the orchard years later.','Show the paddock uphill. Its boundary with the orchard is uncertain.','CS 4,DH 7,DH 8')
+page('Grounds','From the yard to the orchard','The front door is at the bottom. The orchard stays behind the house on every drawing.','-.072 .42 18.594 11.758','Relative positions',false)
+sections.push({tab:'Books',title:'Seven books, one house',sub:'Selected passages in the English novels by J. K. Rowling. Chapter links open independent reading notes.',index:true})
+function card(n){return '<article><h3>'+n.title+'</h3><p>'+n.source+'</p><p class="proposal">'+n.choice+'</p>'+refs(n.chapters)+'</article>'}
+function indexPage(){return '<div class="index">'+book.map(([name,r,desc],j)=>'<div class="book"><small>'+n2(j+1)+'</small><b>'+name+'</b><p>'+desc+'</p><div>'+refs(r)+'</div></div>').join('')+'</div><div class="sources">'+links.map(([title,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+title+' ↗</a>').join('')+'<p>Chapter numbers follow the English novels. The two excerpt collections are official. The room index and sleeping analysis are secondary sources. This study covers selected scenes only. All diagrams are original.</p></div>'}
+const total=sections.length
+$('tabs').innerHTML=sections.map((s,i)=>'<button onclick="go('+i+')" aria-controls="s'+i+'">'+s.tab+'</button>').join('')
+$('pages').innerHTML=sections.map((s,i)=>{
+const mark=n2(i+1)+' / '+total
+let body=s.index?indexPage():'<div class="body"><figure>'+s.svg+'<figcaption>'+(s.leg?'<span><i class="chip"></i>Textual room anchor</span><span><i class="chip d"></i>Floor or use proposed</span>':(i===7?'Stair and ladder in rust. Diagrammatic section.':'Solid routes and dashed sightline. Grounds not to scale.'))+'</figcaption></figure><aside><div class="web choices">'+s.notes.map((n,k)=>'<button onclick="choose('+i+','+k+')">'+n.title+'</button>').join('')+'</div><div class="web info" aria-live="polite"></div><div class="print" style="flex-direction:column">'+s.notes.map(card).join('')+'</div></aside></div>'
+return '<section id="s'+i+'"><div class="print mast"><b>The Burrow</b><span class="small">Ottery St Catchpole &nbsp; / &nbsp; Study 01 &nbsp; / &nbsp; '+mark+'</span></div><div class="head"><div><h2>'+s.title+'</h2><p>'+s.sub+'</p></div><div class="ref">'+(s.scale||'Reading notes')+'</div></div>'+body+'<div class="print foot"><span>English novels &nbsp; / &nbsp; Chapter references on sheet 10</span><span class="sp">Rust text marks design decisions. Dimensions and wall positions are proposed.</span></div><footer><span>'+(s.index?'Independent design study · English editions':'Select a room or note. Rust text marks design choices. All geometry is proposed.')+'</span><div class="row"><button onclick="go('+((i-1+total)%total)+')" aria-label="Previous sheet">←</button><span>'+mark+'</span><button onclick="go('+((i+1)%total)+')" aria-label="Next sheet">→</button></div></footer></section>'
+}).join('')
+function choose(i,j){const sheet=$('s'+i)
+sheet.querySelector('.info').innerHTML=card(sections[i].notes[j])
+sheet.querySelectorAll('.choices button').forEach((el,n)=>el.setAttribute('aria-pressed',n===j))
+sheet.querySelectorAll('.select').forEach(el=>el.classList.toggle('active',+el.dataset.id===j))}
+function go(i){document.querySelectorAll('section').forEach((e,j)=>e.classList.toggle('on',i===j))
+document.querySelectorAll('nav button').forEach((e,j)=>e.setAttribute('aria-pressed',i===j))
+if(window.scrollY>160)window.scrollTo(0,0)}
+sections.forEach((s,i)=>{if(!s.index){choose(i,0);$('s'+i).querySelectorAll('.select').forEach(e=>e.onclick=()=>choose(i,+e.dataset.id))}})
+go(0)
+</script></html>
